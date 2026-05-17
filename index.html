@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suvastu Properties Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP ebong ScrollTrigger professional animations-er jonno -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pop-up Menu Layout -->
+    <div id="menu-overlay" onclick="toggleMenu()">
+        <div class="menu-wrapper" onclick="event.stopPropagation()">
+
+            <div class="menu-box">
+                <div class="menu-top-row">
+                    <p class="text-[10px] tracking-[0.5em] text-gray-500 uppercase font-medium">MENU</p>
+                    <div class="top-social-bar">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <nav class="menu-links">
+                    <a href="#">HOME</a>
+                    <a href="#">ABOUT US</a>
+                    <a href="#">PROJECTS</a>
+                    <a href="#">CAREERS</a>
+                    <a href="#">CONTACT US</a>
+                </nav>
+
+                <div class="mt-6 pt-5 border-t border-gray-800 flex justify-between text-[10px] text-gray-400 tracking-widest uppercase">
+                    <div class="text-left space-y-1">
+                        <p>Hotline</p>
+                        <p>Email</p>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <p>020 8156 7290</p>
+                        <p>suvastu@properties.ltd</p>
+                    </div>
+                </div>
+
+                <button class="mt-6 w-full border border-gray-700 py-3 text-[9px] tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-500 uppercase">
+                    &rarr; Book an appointment
+                </button>
+            </div>
+
+            <!-- Close Button — below the sheet -->
+            <button class="close-btn" onclick="toggleMenu()" aria-label="Close menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Scroll to top — shown only when auto-opened in footer -->
+            <button class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+        </div>
+    </div>
+
+    <!-- Top Center Logo -->
+    <div id="logo-bar" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 99; display: flex; justify-content: center; align-items: center; padding: 14px 0; pointer-events: none; transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; background: transparent;">
+        <img src="logo-white.png" alt="Suvastu" style="height: 35px; width: auto; opacity: 0.9;">
+    </div>
+
+    <!-- Sticky Navigation Button -->
+    <div id="menu-toggle" onclick="toggleMenu()">
+        <img src="icon.png" alt="Suvastu" style="height: 28px; width: auto; opacity: 0.9;">
+        <span class="font-bold">HOME</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero-pin-container">
+        <div class="hero-initial-bg" id="wide-bg"></div>
+        <div class="hero-title-wrap">
+            <h1 class="hero-title" id="hero-title-1">Life pulls you away<br>Home brings you back</h1>
+            <h1 class="hero-title" id="hero-title-2">A space where you <br>return to yourself</h1>
+        </div>
+        <div class="split-wrapper" id="split-wrap">
+            <div class="col">
+                <div class="col-inner" id="left-inner">
+                    <div class="hero-img-box" style="background-image: url('https://images.unsplash.com/photo-1600607687940-4e7a6a357d19?auto=format&fit=crop&q=80&w=2000');"></div>
+                    <div class="hero-img-box" style="background-image: url('../images/2.webp');"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="col-inner" id="right-inner" style="top: -100vh;">
+                    <div class="hero-img-box" style="background-image: url('../images/3.jpg');"></div>
+                    <div class="hero-img-box" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dcea4d4d9?auto=format&fit=crop&q=80&w=2000');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 md:px-20 py-32 bg-[#fcfcfc] reveal-section">
+        <p class="text-[10px] tracking-[0.4em] text-gray-400 mb-12 uppercase font-medium"> About SUVASTU </p>
+        <h2 class="text-3xl md:text-5xl max-w-4xl text-center leading-[1.3] font-light text-gray-800">
+            We create spaces that bring balance back to life. Designed for those who seek calm, comfort, and a deeper connection to home
+        </h2>
+        <button class="mt-16 px-12 py-5 bg-black text-white text-[10px] tracking-[0.3em] uppercase hover:bg-gray-800 transition-all">
+            &rarr; Know More
+        </button>
+    </section>
+
+    <!-- 3. Product Collection -->
+    <section class="py-32 px-8 md:px-16 reveal-section">
+        <div class="grid grid-cols-1 md:grid-cols-[2fr_3fr_3fr] items-center gap-0">
+            <div class="hidden md:block"></div>
+            <div class="relative h-[75vh] overflow-hidden rounded-sm shadow-xl">
+                <img id="product-collection-img" src="../images/4.jpg"
+                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                     alt="Doors">
+            </div>
+            <div class="pl-12 md:pl-16 mt-10 md:mt-0">
+                <p class="text-xl leading-relaxed text-gray-700 font-light mb-10">
+                    Thoughtful architecture, natural light, open spaces, and timeless design come together to create comfort that feels calm, personal, and lasting
+                </p>
+                <button class="px-8 py-4 bg-black text-white text-[9px] tracking-[0.3em] uppercase hover:bg-gray-800 transition-all duration-300">
+                    &rarr; See More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Mosaic Grid Section -->
+    <section class="py-40 bg-white px-6 md:px-20 reveal-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+
+            <div class="mt-0 group mosaic-card relative overflow-hidden h-[65vh] rounded-sm cursor-none">
+                <img src="../images/5.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Windows">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="text-white text-3xl font-medium tracking-wide">Natural Light</span>
+                </div>
+            </div>
+
+            <div class="mt-24 group mosaic-card relative overflow-hidden h-[65vh] rounded-sm cursor-none">
+                <img src="../images/6.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Structural">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="text-white text-3xl font-medium tracking-wide">Thoughtful Design</span>
+                </div>
+            </div>
+
+            <div class="mt-48 group mosaic-card relative overflow-hidden h-[65vh] rounded-sm cursor-none">
+                <img src="../images/7.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Additional">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="text-white text-3xl font-medium tracking-wide">Everyday Comfort</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Projects List Section -->
+    <section class="projects-section">
+        <p class="section-heading">Projects</p>
+
+        <div class="projects-list">
+
+            <div class="project-row">
+                <span class="project-name">Ongoing</span>
+                <div class="project-spacer"></div>
+                <div class="project-tags-wrapper">
+                    <div class="project-tags">
+                        <span class="tag">Bashundhara</span>
+                        <span class="tag">Dhanmondi</span>
+                        <span class="tag">Bosila</span>
+                        <span class="tag">DOSH</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                        <span class="tag">Bashundhara</span>
+                        <span class="tag">Dhanmondi</span>
+                        <span class="tag">Bosila</span>
+                        <span class="tag">DOSH</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                    </div>
+                </div>
+                <div class="project-spacer"></div>
+                <span class="project-arrow">&#8594;</span>
+            </div>
+
+            <div class="project-row">
+                <span class="project-name">Upcoming</span>
+                <div class="project-spacer"></div>
+                <div class="project-tags-wrapper">
+                    <div class="project-tags">
+                        <span class="tag">Gulshan</span>
+                        <span class="tag">Banani</span>
+                        <span class="tag">Mirpur</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                        <span class="tag">Gulshan</span>
+                        <span class="tag">Banani</span>
+                        <span class="tag">Mirpur</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                    </div>
+                </div>
+                <div class="project-spacer"></div>
+                <span class="project-arrow">&#8594;</span>
+            </div>
+
+            <div class="project-row">
+                <span class="project-name">Completed</span>
+                <div class="project-spacer"></div>
+                <div class="project-tags-wrapper">
+                    <div class="project-tags">
+                        <span class="tag">Uttara</span>
+                        <span class="tag">Gazipur</span>
+                        <span class="tag">Baridhara</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                        <span class="tag">Uttara</span>
+                        <span class="tag">Gazipur</span>
+                        <span class="tag">Baridhara</span>
+                        <span class="tag">Baridhara DOSH</span>
+                        <span class="tag">Mirpur DOSH</span>
+                    </div>
+                </div>
+                <div class="project-spacer"></div>
+                <span class="project-arrow">&#8594;</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. VIDEO SECTION -->
+    <section id="video-section-pin">
+
+        <div id="zoom-video-box">
+            <div id="video-inner">
+                <iframe
+                    src="https://www.youtube.com/embed/-rAQAR4VQL0?autoplay=1&mute=1&loop=1&playlist=-rAQAR4VQL0&controls=0&modestbranding=1&playsinline=1"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div id="video-overlay"></div>
+
+        <div id="video-float-text">
+            <div id="video-text-border"></div>
+            <div id="video-text-inner">
+                <p>A place where precision<br>and creativity connect</p>
+            </div>
+        </div>
+
+        <div id="video-cursor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1a1a1a" style="padding-left:3px"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Play</span>
+        </div>
+
+    </section>
+
+    <!-- Mosaic cursor -->
+    <div id="mosaic-cursor"><span>View</span></div>
+
+    <!-- 3D Carousel Section -->
+    <section class="carousel-section">
+        <div class="carousel">
+            <div class="item"><img src="images/5.jpg" alt=""></div>
+            <div class="item"><img src="images/6.jpg" alt=""></div>
+            <div class="item"><img src="images/7.jpg" alt=""></div>
+            <div class="item"><img src="images/8.webp" alt=""></div>
+            <div class="item"><img src="images/9.jpg" alt=""></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+
+        <h1 class="main-title">
+            Create Your Next Chapter 
+        </h1>
+
+        <!-- ROW 1 -->
+        <div class="contact-row client-new1">
+            <div class="row-label"><button class="client">Property Buyers</button></div>
+            <div>
+                <div class="content-title"><p>Find spaces designed for calmer living, meaningful moments, and everyday comfort. From elegant residences to modern commercial destinations, every Suvastu development is created to bring balance back to life.</p></div>
+            </div>
+        </div>
+
+        <!-- ROW 2 -->
+        <div class="contact-row client-new2">
+            <div>
+                <div class="content-title"><p>Experience spaces where architecture, comfort, and modern living come together naturally. Suvastu creates residences and commercial environments designed around the way people truly live and work.</p></div>
+            </div>
+            <div class="row-label"><button class="client">Land Owners</button></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="page-footer">
+        <img id="footer-icon" src="icon.png" alt="Suvastu">
+        <div class="footer-bg"></div>
+        <div class="footer-overlay"></div>
+        <div class="footer-watermark">Suvastu Properties</div>
+        <div class="footer-bar">
+            <div class="footer-links">
+                <span>©2026, Suvastu Properties Limited</span>
+                <a href="#" >Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms & conditions</a>
+                <a href="#">Crafted by Exo Ape</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
